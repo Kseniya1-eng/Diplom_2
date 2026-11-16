@@ -1,6 +1,7 @@
 import random
 import string
 
+import allure
 import requests
 
 from api.endpoints import BASE_URL, CREATE_ORDER_ENDPOINT
@@ -26,6 +27,7 @@ def generate_user_payload() -> dict:
     }
 
 
+@allure.step('Получить id ингредиента типа {ingredient_type}')
 def get_ingredient_id(ingredient_type: str = 'bun') -> str:
     """Возвращает id первого доступного ингредиента заданного типа."""
     response = requests.get(f'{BASE_URL}/api/ingredients')
